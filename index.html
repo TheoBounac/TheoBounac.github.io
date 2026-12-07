@@ -79,15 +79,15 @@
       <h2>Mes projets</h2>
       <div class="featured-projects">
         <div class="featured-project-grid">
-          <article class="featured-project-card">
+          <article class="featured-project-card" data-project-target="project-go2" data-project-category="category-robotique" role="link" tabindex="0" aria-label="Afficher le projet du robot Go2 dans Robotique">
             <h3>Faire gravir des escaliers à un robot</h3>
             <img src="assets/escalier.jpg" alt="Le robot Go2 monte un escalier">
           </article>
-          <article class="featured-project-card">
+          <article class="featured-project-card" data-project-target="project-g1" data-project-category="category-robotique" role="link" tabindex="0" aria-label="Afficher le projet du robot G1 dans Robotique">
             <h3>Faire danser un robot humanoïde</h3>
             <img src="assets/g1.gif" alt="Le robot G1 danse">
           </article>
-          <article class="featured-project-card">
+          <article class="featured-project-card" data-project-target="project-emergency-stop" data-project-category="category-social" role="link" tabindex="0" aria-label="Afficher le projet d’arrêt d’urgence dans Social">
             <h3>Animer un TP pour construire un arrêt d’urgence pour robots</h3>
             <img src="assets/arreturgence.png" alt="Schéma du système d’arrêt d’urgence">
           </article>
@@ -100,7 +100,7 @@
           <button class="project-category-button" type="button" id="category-jeux-video" aria-controls="projects-jeux-video" aria-expanded="false">Jeux vidéo</button>
       </div>
 <div class="project-list category-project-list" id="projects-robotique" aria-labelledby="category-robotique" hidden>
-          <details class="project has-org-logo">
+          <details class="project has-org-logo" id="project-go2">
                     <summary>
             <span class="project-gallery photo"><img src="assets/escalier.jpg" alt="Le robot Go2 monte un escalier"></span>
                       <span class="project-copy">
@@ -112,7 +112,7 @@
             <img class="project-org-logo" src="assets/cnrs.png" alt="Logo du CNRS">
                     </summary>
                   </details>
-          <details class="project has-org-logo">
+          <details class="project has-org-logo" id="project-g1">
                     <summary>
             <span class="project-gallery photo"><img src="assets/g1.gif" alt="Le robot G1 danse"></span>
                       <span class="project-copy">
@@ -198,7 +198,7 @@
             <img class="project-org-logo" src="assets/cnrs.png" alt="Logo du CNRS">
                     </summary>
                   </details>
-          <details class="project has-org-logo">
+          <details class="project has-org-logo" id="project-emergency-stop">
                     <summary>
                       <span class="project-gallery multi"><img src="assets/arreturgence.png" alt="Schéma du système d’arrêt d’urgence"><img src="assets/arreturgence2.jpg" alt="Réalisation du système d’arrêt d’urgence"></span>
                       <span class="project-copy">
@@ -426,6 +426,31 @@
         if (!wasSelected) {
           button.setAttribute("aria-expanded", "true");
           document.getElementById(button.getAttribute("aria-controls")).hidden = false;
+        }
+      });
+    });
+
+    const featuredProjectCards = document.querySelectorAll(".featured-project-card[data-project-target]");
+    const openFeaturedProject = (card) => {
+      const categoryButton = document.getElementById(card.dataset.projectCategory);
+      const project = document.getElementById(card.dataset.projectTarget);
+      if (!categoryButton || !project) return;
+
+      categoryButtons.forEach((button) => {
+        button.setAttribute("aria-expanded", String(button === categoryButton));
+        document.getElementById(button.getAttribute("aria-controls")).hidden = button !== categoryButton;
+      });
+      project.open = true;
+      history.replaceState(null, "", `#${project.id}`);
+      requestAnimationFrame(() => project.scrollIntoView({ behavior: "smooth", block: "center" }));
+    };
+
+    featuredProjectCards.forEach((card) => {
+      card.addEventListener("click", () => openFeaturedProject(card));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openFeaturedProject(card);
         }
       });
     });

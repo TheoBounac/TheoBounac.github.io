@@ -301,6 +301,9 @@ h2 {
   transition: transform .2s ease;
 }
 
+.featured-project-card,
+.featured-project-card * { cursor: pointer; }
+
 .featured-project-card:hover,
 .featured-project-card:focus-visible { transform: scale(1.04); }
 
